@@ -40,3 +40,27 @@ section{min-height:50vh;padding:12vh 8vw;text-align:center;direction:rtl;font-fa
 .pic strong{position:absolute;inset:auto 0 0;padding:18px 0 6px;color:#fff;font:700 30px 'Aref Ruqaa';background:linear-gradient(transparent,#2b1152 70%)}
 .exam p{opacity:.7;margin-bottom:12px}
 .exam .btn{background:#57309a;color:#fff;margin-bottom:6px}
+
+/* نهاية الصفحة */
+#follow{position:relative;overflow:hidden;direction:rtl;display:flex;align-items:flex-end;justify-content:center;gap:4vw;min-height:520px;padding:40px 5vw 0;color:#fff;font-family:Cairo;text-align:center;background:radial-gradient(circle at 75% 60%,#57309a,#2b1152 50%,#140829)}
+.man{position:relative;width:min(420px,90vw);height:460px;flex:none}
+.man img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 12px #a45cff)}
+.rings{position:absolute;width:115%;left:-7.5%;top:0;overflow:visible;fill:#c9a3ff;opacity:.55;font-family:'Aref Ruqaa';text-anchor:middle}
+.spin{animation:spin 40s linear infinite}.back{animation-direction:reverse;fill:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.info{position:relative;align-self:center;padding:20px 0 40px}
+.info h2{font:700 clamp(48px,8vw,90px) 'Aref Ruqaa';color:#c9a3ff}
+.info p{font-size:22px;font-weight:700;margin:14px 0 22px}
+.social{display:flex;justify-content:center;gap:22px;margin-bottom:28px}
+.social a{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#2b1152;font-size:28px;transition:.3s}
+.social a:hover{transform:translateY(-8px) scale(1.1);box-shadow:0 0 22px #a45cff}
+.floats i{position:absolute;bottom:-60px;font:700 46px 'Aref Ruqaa';color:#c9a3ff;opacity:0;animation:rise 12s linear infinite}
+@keyframes rise{15%{opacity:.35}to{transform:translateY(-620px) rotate(40deg);opacity:0}}
+.up{position:absolute;left:18px;bottom:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#a45cff;font-size:22px}
+@media(max-width:800px){#follow{flex-direction:column-reverse;align-items:center}}
+@media(prefers-reduced-motion:reduce){.spin,.floats i{animation:none}}
+/* توهج وأشكال متحركة مثل أعلى الصفحة */
+.card:hover{box-shadow:0 0 0 2px #fff,0 0 22px #8a2bff}
+.social a:hover,.up:hover{box-shadow:0 0 0 2px #fff,0 0 22px #8a2bff}
+#follow .blob{left:-8vw;top:10%;opacity:.5}
+#follow .blob+.blob{left:auto;right:-10vw;top:45%;animation-delay:-6s}
