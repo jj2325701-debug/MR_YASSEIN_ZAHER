@@ -1,0 +1,9 @@
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,Tahoma,sans-serif;background:linear-gradient(135deg,#2b1152,#57309a);min-height:100vh;padding:20px;color:#14111c}
+main{max-width:640px;margin:auto}
+.card{background:#fff;border-radius:18px;padding:20px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px}
+header{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:16px}
+input,button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid #ccc}
+button{background:#14111c;color:#fff;cursor:pointer;border:0}
+a{color:#57309a;margin-inline-end:12px}
+#msg{color:#ffd7d7;min-height:1.5em;text-align:center}

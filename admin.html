@@ -1,0 +1,38 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة التحكم</title><link rel="stylesheet" href="assets/panel.css"></head><body><main>
+<header><h2>لوحة التحكم</h2><button onclick="logout()">خروج</button></header>
+<div id="panel" hidden><form class="card" id="f"><h3>إضافة درس</h3>
+<input id="title" placeholder="عنوان الدرس" required>
+<input id="video" type="url" placeholder="رابط الفيديو">
+<input id="file" type="url" placeholder="رابط الملف"><button>إضافة</button></form>
+<div class="card"><h3>الدروس</h3><div class="card" id="lessons"></div></div>
+<div class="card"><h3 id="count">الطلاب</h3><div id="students"></div></div></div>
+<p id="msg"></p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="assets/config.js"></script><script src="assets/app.js"></script>
+<script>
+async function load() {
+  const L = await db.from('lessons').select('*').order('id', { ascending: false });
+  const S = await db.from('profiles').select('*').eq('is_admin', false);
+  if (L.error || S.error) return say((L.error || S.error).message);
+  $('#lessons').textContent = ''; $('#students').textContent = '';
+  for (const l of L.data) {
+    const row = el('div', l.title + ' ', $('#lessons'));
+    el('button', 'حذف', row).onclick = async () => {
+      if (row.dataset.sure) { await db.from('lessons').delete().eq('id', l.id); load(); }
+      else { row.dataset.sure = 1; row.lastChild.textContent = 'اضغط للتأكيد'; }
+    };
+  }
+  $('#count').textContent = 'الطلاب (' + S.data.length + ')';
+  for (const s of S.data) el('p', (s.name || 'بدون اسم') + ' — ' + s.email, $('#students'));
+}
+$('#f').onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await db.from('lessons').insert({ title: $('#title').value, video_url: $('#video').value, file_url: $('#file').value });
+  if (error) return say(error.message);
+  e.target.reset(); say('تمت الإضافة'); load();
+};
+(async () => {
+  const p = await me(); if (!p) return;
+  if (!p.is_admin) return location.href = 'lessons.html';
+  $('#panel').hidden = false; load();
+})();
+</script></body></html>

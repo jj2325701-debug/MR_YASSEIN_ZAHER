@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تسجيل الدخول</title><link rel="stylesheet" href="assets/panel.css"></head><body><main>
+<header><h2>MR/ YASSEIN ZAHER</h2></header>
+<form class="card" id="f"><h3>تسجيل الدخول</h3>
+<input id="name" placeholder="الاسم (للحساب الجديد)">
+<input id="email" type="email" placeholder="البريد الإلكتروني" required>
+<input id="pass" type="password" placeholder="كلمة السر (6 حروف على الأقل)" minlength="6" required>
+<button value="in">دخول</button><button value="up">حساب جديد</button></form>
+<p id="msg"></p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="assets/config.js"></script><script src="assets/app.js"></script>
+<script>
+$('#f').onsubmit = async e => {
+  e.preventDefault(); say('لحظة...');
+  const c = { email: $('#email').value, password: $('#pass').value };
+  const up = e.submitter && e.submitter.value === 'up';
+  const { data, error } = up ? await db.auth.signUp({ ...c, options: { data: { name: $('#name').value } } }) : await db.auth.signInWithPassword(c);
+  if (error) return say(error.message);
+  if (!data.session) return say('افتح بريدك وأكد الحساب ثم سجل دخول');
+  const p = await me(); location.href = p && p.is_admin ? 'admin.html' : 'lessons.html';
+};
+</script></body></html>
