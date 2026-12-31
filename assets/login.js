@@ -56,7 +56,7 @@ document.querySelectorAll('.icons').forEach(el => {
 
 document.querySelectorAll('.icons button').forEach(b => b.onclick = () => {
   if (!b.dataset.p) return toast('المتاح حالياً هو التسجيل بجوجل');
-  if (!live) { askProfile(''); return toast('تسجيل جوجل لم يُفعّل بعد، اكتب بياناتك هنا'); }
+  if (!live) return netlifyGoogle();
   const provider = new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' }); // يعرض قائمة الحسابات كل مرة
   auth.signInWithPopup(provider).catch(fail);
@@ -103,6 +103,7 @@ $('pForm').onsubmit = async e => {
       const body = new URLSearchParams({ 'form-name': 'students', email: f.email.value, ...data });
       const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
       if (!res.ok) throw new Error('save');
+      if (token) await api({ method: 'PUT', body: JSON.stringify({ data: { full_name: data.name, phone: data.phone, guardian: data.guardian } }) });
     }
     welcome(data.name);
   } catch (err) { live ? fail(err) : toast('لم يتم الحفظ. تأكد من الإنترنت وأن الموقع مرفوع على Netlify'); }
@@ -111,5 +112,35 @@ $('pForm').onsubmit = async e => {
 
 $('out').onclick = () => {
   document.querySelectorAll('form').forEach(f => f.reset());
+  token = '';
   live ? auth.signOut() : show('box');
 };
+
+// ====== الدخول بجوجل عن طريق Netlify Identity ======
+const ID = '/.netlify/identity';
+let token = '';
+async function netlifyGoogle(){
+  try {
+    const res = await fetch(ID + '/settings');
+    if (!res.ok || !(await res.json()).external.google) throw new Error('off');
+    location.href = ID + '/authorize?provider=google';
+  } catch (e) { toast('فعّل Identity ثم Google من لوحة Netlify أولاً'); }
+}
+async function api(options = {}){
+  const res = await fetch(ID + '/user', { ...options, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' } });
+  if (!res.ok) throw new Error('identity');
+  return res.json();
+}
+// الرجوع من صفحة جوجل
+(async () => {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (live || !(hash.get('access_token') || hash.get('error'))) return;
+  history.replaceState(null, '', location.pathname);
+  if (hash.get('error')) return toast('لم يكتمل تسجيل الدخول بجوجل');
+  token = hash.get('access_token');
+  try {
+    const u = await api(), m = u.user_metadata || {};
+    $('pForm').email.value = u.email;
+    m.guardian ? welcome(m.full_name) : askProfile(m.full_name);
+  } catch (e) { toast('تعذر تسجيل الدخول، حاول مرة أخرى'); }
+})();

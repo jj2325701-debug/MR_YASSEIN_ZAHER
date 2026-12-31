@@ -17,6 +17,12 @@
   2) افتح المشروع ثم Forms واضغط Enable form detection.
   3) ارفع الفولدر مرة ثانية (ضروري).
   4) ستجد البيانات في Forms > students.
+
+تسجيل الدخول بجوجل (بدون Firebase):
+  1) في Netlify افتح المشروع ثم Project configuration ثم Identity واضغط Enable Identity.
+  2) من Registration ثم External providers اضغط Add provider واختر Google (الإعداد الافتراضي).
+  3) جرّب من رابط الموقع على Netlify وليس من الملف.
+
   ملاحظة: كلمة السر لا تُحفظ، ولا توجد حسابات حقيقية بهذه الطريقة.
 
 لتفعيل تسجيل جوجل والحسابات (Firebase):
