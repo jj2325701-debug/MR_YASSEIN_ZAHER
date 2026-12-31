@@ -1,13 +1,36 @@
-﻿تشغيل المنصة بتسجيل الدخول ولوحة التحكم
+﻿منصة MR/ YASSEIN ZAHER
 
-1) اعمل حساب مجاني في https://supabase.com ثم New project.
-2) من SQL Editor الصق محتوى database.sql كله واضغط Run.
-3) من إعدادات المشروع (API) انسخ Project URL و anon public key
-   وحطهم في assets/config.js (افتحه بـ Notepad).
-4) ارفع الفولدر كله على https://app.netlify.com/drop
-5) في Supabase > Authentication > URL Configuration حط رابط موقعك في Site URL.
-6) افتح login.html واعمل حسابك، ثم شغل في SQL Editor:
-   update profiles set is_admin = true where email = 'بريدك';
-7) سجل دخول مرة ثانية، هتدخل لوحة التحكم.
+الملفات:
+- index.html : الصفحة الرئيسية
+- assets : الصور والتصميم (style.css) والتأثيرات (script.js)
+- database.sql : جداول مبدئية، غير متصلة بالموقع
 
-ملاحظة: لا تضع مفتاح service_role أو secret في أي ملف.
+التشغيل: فك الضغط وافتح index.html.
+الرفع المجاني: افتح https://app.netlify.com/drop واسحب الفولدر كله.
+تعديل الكلام: افتح index.html ببرنامج Notepad.
+
+صفحة تسجيل الدخول:
+- login.html و assets/login.css و assets/login.js
+
+حفظ بيانات الطلاب على Netlify (بدون Firebase):
+  1) ارفع الفولدر على Netlify (من حسابك).
+  2) افتح المشروع ثم Forms واضغط Enable form detection.
+  3) ارفع الفولدر مرة ثانية (ضروري).
+  4) ستجد البيانات في Forms > students.
+  ملاحظة: كلمة السر لا تُحفظ، ولا توجد حسابات حقيقية بهذه الطريقة.
+
+لتفعيل تسجيل جوجل والحسابات (Firebase):
+  1) أنشئ مشروع في console.firebase.google.com وأضف Web App.
+  2) فعّل Google و Email/Password من Authentication.
+  3) الصق firebaseConfig في أول assets/login.js
+  4) أنشئ Firestore وضع هذه القواعد:
+     rules_version = '2';
+     service cloud.firestore {
+       match /databases/{database}/documents {
+         match /users/{uid} {
+           allow read, write: if request.auth != null && request.auth.uid == uid;
+         }
+       }
+     }
+  5) بعد الرفع على Netlify أضف الدومين في Authentication > Settings > Authorized domains
+- بيانات الطلاب تُحفظ في Firestore وليس في database.sql
